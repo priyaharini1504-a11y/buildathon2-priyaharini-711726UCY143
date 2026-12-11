@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Buildathon Guestbook</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <h1>Buildathon Guestbook</h1>
+    <p>Sign our guestbook!</p>
+
+    <form action="/sign" method="post">
+        <label>Your name</label>
+        <input type="text" name="name" placeholder="Your name">
+
+        <label>Write something nice...</label>
+        <input type="text" name="message" placeholder="Write something nice...">
+
+        <button type="submit">Sign the guestbook</button>
+    </form>
+
+    <h2>Messages ({{ messages|length }})</h2>
+    {% for m in messages|reverse %}
+    <p><strong>{{ m.name }}</strong>: {{ m.message }}</p>
+    {% else %}
+    <p>No messages yet. Be the first!</p>
+    {% endfor %}
+
+</body>
+
+</html>
